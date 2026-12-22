@@ -218,4 +218,11 @@ An alternative design would be to implement DFS iteratively using a stack instea
 
 ## AI Use and Reflection
 
+I used ChatGPT throughout the development of this project to assist with the generation of the files used in this project. ChatGPT help assist with the creation of the map loading and validation functions, the BFS and DFS implementations, the path visualization functions, and the test programs. 
+I accepted the implementations of BFS and DFS because they followed the approach I outlined in my initial plan, and applied concepts learned in CIS 277. When reviewing the code I realized that the test files were referencing the wrong file path for the test maps, which I corrected during development. 
+I verified all of the generated code by compiling and running each program locally multiple times throughout the development process. The results from these runs are documented in tests/results. I also performed AddressSanitizer and UndefinedBehaviorSanitizer testing, with 0 errors reported.
+Throughout this project I gained a better understanding of how graphs can be represented without an adjacency list. I also learned how BFS and DFS can be implemented in video game path finding, and how each algorithm produces different results. 
+
 ## Sources and Credits
+I referenced previous CIS 277 assignments for concepts and implementation approaches, including FIFO queues from Assignment 2, recursion from Assignment 4, and graphs, BFS, DFS, and path reconstruction from Assignment 5. No code was directly copied from any of these assignments
+I used ChatGPT to assist with generating the code used in this assignment.
