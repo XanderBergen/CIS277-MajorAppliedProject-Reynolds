@@ -366,3 +366,4 @@ FodyWeavers.xsd
 /map_tests.exe
 /pathfinder.exe
 /pathfinding_tests.exe
+*.exe
