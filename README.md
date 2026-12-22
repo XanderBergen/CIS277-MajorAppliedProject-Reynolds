@@ -192,6 +192,10 @@ All four programs were compiled using Clang with AddressSanitizer and UndefinedB
 
 All 41 regular test scenarios passed, and all seven success criteria established in my initial plan were satisfied in testing.
 
+### Issues Identified and Corrected
+
+During development, I encountered an issue where the test programs could not locate the test map files. I investigated this by comparing the file paths referenced in the test programs with the directory structure of the project. I corrected the file locations and references and reran the test programs to verify that the issue was resolved. No additional issues were identified during final testing.
+
 ## Demonstration
 
 I created a PowerPoint presentation demonstrating the core functionality of the program using 4 different maps. The presentation includes screenshots of actual program execution, comparisons between BFS and DFS, explanations of the results, and a summary of my contributions and verification of functionality.
@@ -203,6 +207,7 @@ The reproducible run transcript can be found at /demonstration/demonstration_tra
 
 ### Time and Space Complexity 
 
+The input size n represents the total number of positions on the map, calculated by multiplying the number of rows by the number of columns.
 BFS has a time complexity of O(n) because each position is added to the queue and processed at most once, with a maximum of 4 neighboring positions checked. Initializing the visited and parent vectors and reconstructing the path also take O(n) time in the worst case. BFS has a space complexity of O(n) because of the visited vector, parent vector, FIFO queue, and resulting path vector.
 DFS also has a time complexity of O(n) as each position is visited at most once, even when backtracking occurs. DFS has a space complexity of O(n) because of the visited vector, recursive call stack, and path vector. In the worst case, the depth of recursion could be equal to the number of positions on the map.
 Loading and displaying the map also takes O(n) time. Creating a temporary copy of the map for the path visualization requires O(n) additional space.
@@ -224,11 +229,11 @@ An alternative design would be to implement DFS iteratively using a stack instea
 
 ## AI Use and Reflection
 
-I used ChatGPT throughout the development of this project to assist with the generation of the files used in this project. ChatGPT help assist with the creation of the map loading and validation functions, the BFS and DFS implementations, the path visualization functions, and the test programs. 
+I used ChatGPT throughout the development of this project to assist with the generation of the files used in this project. ChatGPT helped assist with the creation of the map loading and validation functions, the BFS and DFS implementations, the path visualization functions, and the test programs. 
 I accepted the implementations of BFS and DFS because they followed the approach I outlined in my initial plan, and applied concepts learned in CIS 277. When reviewing the code I realized that the test files were referencing the wrong file path for the test maps, which I corrected during development. 
 I verified all of the generated code by compiling and running each program locally multiple times throughout the development process. The results from these runs are documented in tests/results. I also performed AddressSanitizer and UndefinedBehaviorSanitizer testing, with 0 errors reported.
-Throughout this project I gained a better understanding of how graphs can be represented without an adjacency list. I also learned how BFS and DFS can be implemented in video game path finding, and how each algorithm produces different results. 
+Throughout this project I gained a better understanding of how graphs can be represented without an adjacency list. I also learned how BFS and DFS can be implemented in video game path finding, and how each algorithm produces different results. I still need to practice implementing more complex algorithms independently without using AI to generate the initial code.
 
 ## Sources and Credits
 I referenced previous CIS 277 assignments for concepts and implementation approaches, including FIFO queues from Assignment 2, recursion from Assignment 4, and graphs, BFS, DFS, and path reconstruction from Assignment 5. No code was directly copied from any of these assignments
-I used ChatGPT to assist with generating the code used in this assignment.
+I used ChatGPT to assist with code generation, test creation, and verifying assignment completeness.
