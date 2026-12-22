@@ -1,0 +1,550 @@
+Milestone 4: Testing all aspects of the program to verify they all work as expected. 
+
+Compiling and Running the Test Programs in MSYS2 UCRT64
+
+g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/map_tests.cpp GameMap.cpp -o map_tests.exe
+./map_tests.exe
+
+PASS: Normal map, positions, dimensions, walkability, and boundaries.
+PASS: Minimum map without a final newline.
+PASS: empty.txt rejected: Map file is empty.
+PASS: blank_row.txt rejected: Map contains an empty row.
+PASS: uneven.txt rejected: All map rows must have the same length.
+PASS: invalid_tile.txt rejected: Map contains an invalid character.
+PASS: missing_start.txt rejected: Map must contain one starting position (S) and one destination (E).
+PASS: missing_end.txt rejected: Map must contain one starting position (S) and one destination (E).
+PASS: duplicate_start.txt rejected: Map contains more than one starting position.
+PASS: duplicate_end.txt rejected: Map contains more than one destination.
+PASS: Missing file rejected.
+PASS: Invalid loads preserve the previous valid map.
+PASS: Windows line endings and changed input.
+PASS: Valid map with an unreachable destination loads.
+All map-loading tests passed.
+
+
+g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/pathfinding_tests.cpp GameMap.cpp Pathfinding.cpp -o pathfinding_tests.exe
+./pathfinding_tests.exe
+
+PASS: Sample map | BFS moves=15, explored=54 | DFS moves=21, explored=22
+PASS: Multiple routes | BFS moves=2, explored=5 | DFS moves=8, explored=9
+PASS: DFS backtracking | BFS moves=4, explored=7 | DFS moves=4, explored=7
+PASS: Minimum map | BFS moves=1, explored=2 | DFS moves=1, explored=2
+PASS: Unreachable destination | BFS moves=none, explored=2 | DFS moves=none, explored=2
+PASS: Changed map | BFS moves=3, explored=5 | DFS moves=3, explored=4
+PASS: Repeated search | BFS moves=3, explored=5 | DFS moves=3, explored=4
+PASS: Invalid input preserves previous map | BFS moves=3, explored=5 | DFS moves=3, explored=4
+PASS: Unloaded map | BFS moves=none, explored=0 | DFS moves=none, explored=0
+All 9 pathfinding test scenarios passed.
+
+
+g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/display_tests.cpp GameMap.cpp Pathfinding.cpp -o display_tests.exe
+./display_tests.exe
+
+Case: BFS shortest path
+Expected:
+S...
+*##.
+E...
+Actual:
+S...
+*##.
+E...
+PASS: BFS shortest path
+
+Case: DFS longer path
+Expected:
+S***
+.##*
+E***
+Actual:
+S***
+.##*
+E***
+PASS: DFS longer path
+
+Case: Original preserved after both overlays
+Expected:
+S...
+.##.
+E...
+Actual:
+S...
+.##.
+E...
+PASS: Original preserved after both overlays
+
+Case: Repeated BFS overlay
+Expected:
+S...
+*##.
+E...
+Actual:
+S...
+*##.
+E...
+PASS: Repeated BFS overlay
+
+Case: Ignore walls and out-of-bounds positions; preserve endpoints
+Expected:
+S...
+.##.
+E...
+Actual:
+S...
+.##.
+E...
+PASS: Ignore walls and out-of-bounds positions; preserve endpoints
+
+Case: DFS excludes backtracked positions
+Expected:
+S..#
+*###
+**E#
+Actual:
+S..#
+*###
+**E#
+PASS: DFS excludes backtracked positions
+
+Case: Adjacent endpoints
+Expected:
+SE
+Actual:
+SE
+PASS: Adjacent endpoints
+
+Case: Unreachable BFS
+Expected:
+S#E
+.#.
+Actual:
+S#E
+.#.
+PASS: Unreachable BFS
+
+Case: Unreachable DFS
+Expected:
+S#E
+.#.
+Actual:
+S#E
+.#.
+PASS: Unreachable DFS
+
+All 9 display test scenarios passed.
+
+
+Compiling and Running pathfinder with no arguments, maps that exist, and with too many arguments in MSYS2 UCRT64
+
+g++ -std=c++23 -Wall -Wextra -pedantic main.cpp GameMap.cpp Pathfinding.cpp -o pathfinder.exe
+./pathfinder.exe
+
+Map: maps/map1.txt
+Dimensions: 8 rows x 13 columns
+
+Original Map
+#############
+#S..#.......#
+#...#..###..#
+#...#.......#
+#...........#
+#..#####....#
+#..........E#
+#############
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (1, 1)
+End (row, col): (6, 11)
+
+Breadth-First Search (BFS)
+#############
+#S**#.......#
+#..*#..###..#
+#..*#.......#
+#..*********#
+#..#####...*#
+#..........E#
+#############
+Path found.
+
+Depth-First Search (DFS)
+#############
+#S**#*******#
+#..*#*.###.*#
+#..*#*.....*#
+#..***.....*#
+#..#####...*#
+#..........E#
+#############
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   15          21
+Positions explored      54          22
+
+
+./pathfinder.exe tests/maps/detour.txt
+
+Map: tests/maps/detour.txt
+Dimensions: 3 rows x 4 columns
+
+Original Map
+S...
+.##.
+E...
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (0, 0)
+End (row, col): (2, 0)
+
+Breadth-First Search (BFS)
+S...
+*##.
+E...
+Path found.
+
+Depth-First Search (DFS)
+S***
+.##*
+E***
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   2           8
+Positions explored      5           9
+
+./pathfinder.exe tests/maps/dead_end.txt
+
+Map: tests/maps/dead_end.txt
+Dimensions: 3 rows x 4 columns
+
+Original Map
+S..#
+.###
+..E#
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (0, 0)
+End (row, col): (2, 2)
+
+Breadth-First Search (BFS)
+S..#
+*###
+**E#
+Path found.
+
+Depth-First Search (DFS)
+S..#
+*###
+**E#
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   4           4
+Positions explored      7           7
+
+
+./pathfinder.exe tests/maps/minimum.txt
+
+Map: tests/maps/minimum.txt
+Dimensions: 1 rows x 2 columns
+
+Original Map
+SE
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (0, 0)
+End (row, col): (0, 1)
+
+Breadth-First Search (BFS)
+SE
+Path found.
+
+Depth-First Search (DFS)
+SE
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   1           1
+Positions explored      2           2
+
+./pathfinder.exe tests/maps/unreachable.txt
+
+Map: tests/maps/unreachable.txt
+Dimensions: 2 rows x 3 columns
+
+Original Map
+S#E
+.#.
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (0, 0)
+End (row, col): (0, 2)
+
+Breadth-First Search (BFS)
+S#E
+.#.
+Destination is unreachable.
+
+Depth-First Search (DFS)
+S#E
+.#.
+Destination is unreachable.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              No          No
+Moves                   N/A         N/A
+Positions explored      2           2
+
+
+./pathfinder.exe tests/maps/changed.txt
+
+Map: tests/maps/changed.txt
+Dimensions: 2 rows x 3 columns
+
+Original Map
+S.#
+..E
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (0, 0)
+End (row, col): (1, 2)
+
+Breadth-First Search (BFS)
+S*#
+.*E
+Path found.
+
+Depth-First Search (DFS)
+S*#
+.*E
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   3           3
+Positions explored      5           4
+
+
+./pathfinder.exe tests/maps/invalid.txt
+
+Error: Map contains an invalid character.
+
+./pathfinder.exe tests/maps/nonexistent.txt
+
+Error: Could not open map file: tests/maps/nonexistent.txt
+
+./pathfinder.exe map1.txt map2.txt
+
+Usage: pathfinder [map file]
+
+Compiling and Running each program with memory and undefined behavior testing in MSYS2 CLANG64
+
+clang++ -std=c++23 -g -fsanitize=address,undefined main.cpp GameMap.cpp Pathfinding.cpp -o pathfinder_asan.exe
+./pathfinder_asan.exe
+
+===== Video Game Pathfinder =====
+
+Map: maps/map1.txt
+Dimensions: 8 rows x 13 columns
+
+Original Map
+#############
+#S..#.......#
+#...#..###..#
+#...#.......#
+#...........#
+#..#####....#
+#..........E#
+#############
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (1, 1)
+End (row, col): (6, 11)
+
+Breadth-First Search (BFS)
+#############
+#S**#.......#
+#..*#..###..#
+#..*#.......#
+#..*********#
+#..#####...*#
+#..........E#
+#############
+Path found.
+
+Depth-First Search (DFS)
+#############
+#S**#*******#
+#..*#*.###.*#
+#..*#*.....*#
+#..***.....*#
+#..#####...*#
+#..........E#
+#############
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   15          21
+Positions explored      54          22
+
+
+clang++ -std=c++23 -g -fsanitize=address,undefined -I. tests/map_tests.cpp GameMap.cpp -o map_tests_asan.exe
+./map_tests_asan.exe
+
+PASS: Normal map, positions, dimensions, walkability, and boundaries.
+PASS: Minimum map without a final newline.
+PASS: empty.txt rejected: Map file is empty.
+PASS: blank_row.txt rejected: Map contains an empty row.
+PASS: uneven.txt rejected: All map rows must have the same length.
+PASS: invalid_tile.txt rejected: Map contains an invalid character.
+PASS: missing_start.txt rejected: Map must contain one starting position (S) and one destination (E).
+PASS: missing_end.txt rejected: Map must contain one starting position (S) and one destination (E).
+PASS: duplicate_start.txt rejected: Map contains more than one starting position.
+PASS: duplicate_end.txt rejected: Map contains more than one destination.
+PASS: Missing file rejected.
+PASS: Invalid loads preserve the previous valid map.
+PASS: Windows line endings and changed input.
+PASS: Valid map with an unreachable destination loads.
+All map-loading tests passed.
+
+
+clang++ -std=c++23 -g -fsanitize=address,undefined -I. tests/pathfinding_tests.cpp GameMap.cpp Pathfinding.cpp -o pathfinding_tests_asan.exe
+./pathfinding_tests_asan.exe
+
+PASS: Sample map | BFS moves=15, explored=54 | DFS moves=21, explored=22
+PASS: Multiple routes | BFS moves=2, explored=5 | DFS moves=8, explored=9
+PASS: DFS backtracking | BFS moves=4, explored=7 | DFS moves=4, explored=7
+PASS: Minimum map | BFS moves=1, explored=2 | DFS moves=1, explored=2
+PASS: Unreachable destination | BFS moves=none, explored=2 | DFS moves=none, explored=2
+PASS: Changed map | BFS moves=3, explored=5 | DFS moves=3, explored=4
+PASS: Repeated search | BFS moves=3, explored=5 | DFS moves=3, explored=4
+PASS: Invalid input preserves previous map | BFS moves=3, explored=5 | DFS moves=3, explored=4
+PASS: Unloaded map | BFS moves=none, explored=0 | DFS moves=none, explored=0
+All 9 pathfinding test scenarios passed.
+
+clang++ -std=c++23 -g -fsanitize=address,undefined -I. tests/display_tests.cpp GameMap.cpp Pathfinding.cpp -o display_tests_asan.exe
+./display_tests_asan.exe
+
+Case: BFS shortest path
+Expected:
+S...
+*##.
+E...
+Actual:
+S...
+*##.
+E...
+PASS: BFS shortest path
+
+Case: DFS longer path
+Expected:
+S***
+.##*
+E***
+Actual:
+S***
+.##*
+E***
+PASS: DFS longer path
+
+Case: Original preserved after both overlays
+Expected:
+S...
+.##.
+E...
+Actual:
+S...
+.##.
+E...
+PASS: Original preserved after both overlays
+
+Case: Repeated BFS overlay
+Expected:
+S...
+*##.
+E...
+Actual:
+S...
+*##.
+E...
+PASS: Repeated BFS overlay
+
+Case: Ignore walls and out-of-bounds positions; preserve endpoints
+Expected:
+S...
+.##.
+E...
+Actual:
+S...
+.##.
+E...
+PASS: Ignore walls and out-of-bounds positions; preserve endpoints
+
+Case: DFS excludes backtracked positions
+Expected:
+S..#
+*###
+**E#
+Actual:
+S..#
+*###
+**E#
+PASS: DFS excludes backtracked positions
+
+Case: Adjacent endpoints
+Expected:
+SE
+Actual:
+SE
+PASS: Adjacent endpoints
+
+Case: Unreachable BFS
+Expected:
+S#E
+.#.
+Actual:
+S#E
+.#.
+PASS: Unreachable BFS
+
+Case: Unreachable DFS
+Expected:
+S#E
+.#.
+Actual:
+S#E
+.#.
+PASS: Unreachable DFS
+
+All 9 display test scenarios passed.
+
+Final Testing Summary:
+
+- Map Loading Tests: 14/14 passed.
+- Pathfinding Tests: 9/9 passed.
+- Display Tests: 9/9 passed.
+- Full Program Tests: 9/9 produced the expected results.
+- AddressSanitizer: No errors reported.
+- UndefinedBehaviorSanitizer: No errors reported.
+
+All 41 regular test scenarios passed. All programs compiled successfully, and all previously implemented functionality continued to work as expected. No additional issues were identified during final testing, so no changes to the source code were necessary.
