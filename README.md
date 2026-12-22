@@ -73,11 +73,148 @@ I completed this project individually. I came up with the idea for the program, 
 
 ## Setup and Run Instructions
 
+### Requirements
+
+- C++23-compatible compiler (GCC)
+- MSYS2 UCRT64 (Windows)
+- MSYS2 CLANG64 (optional, for sanitizer testing)
+
+The program uses the C++ standard library and does not require any additional libraries or dependencies.
+
+### How to Compile
+
+Open a terminal in the root directory of the repository.
+
+Compile the main program:
+
+```bash
+g++ -std=c++23 -Wall -Wextra -pedantic main.cpp GameMap.cpp Pathfinding.cpp -o pathfinder.exe
+```
+
+Compile the test programs:
+
+```bash
+g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/map_tests.cpp GameMap.cpp -o map_tests.exe
+g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/pathfinding_tests.cpp GameMap.cpp Pathfinding.cpp -o pathfinding_tests.exe
+g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/display_tests.cpp GameMap.cpp Pathfinding.cpp -o display_tests.exe
+```
+
+### How to Run
+
+Run the main program using the default map (`maps/map1.txt`):
+
+```bash
+./pathfinder.exe
+```
+
+To use a different map, provide its file path as a command-line argument:
+
+```bash
+./pathfinder.exe tests/maps/detour.txt
+```
+
+Run the automated test programs:
+
+```bash
+./map_tests.exe
+./pathfinding_tests.exe
+./display_tests.exe
+```
+
+### Map Format
+
+Maps are stored as text files using the following characters:
+
+| Character | Description |
+|---|---|
+| `.` | Open space |
+| `#` | Obstacle |
+| `S` | Starting position |
+| `E` | Destination |
+| `*` | Path found by the algorithm (output only) |
+
+All rows must have the same length, and each map must contain exactly one starting position and one destination. Custom maps can be created using any text editor.
+
+Example map (`tests/maps/detour.txt`):
+
+```text
+S...
+.##.
+E...
+```
+
+The program will display the original map, the paths found by BFS and DFS, and a comparison of both algorithms. For this example, BFS finds a path requiring 2 moves, while DFS finds a path requiring 8 moves.
+
 ## Tests and Results
+
+All programs were compiled and tested locally using GCC with C++23 in MSYS2 UCRT64. The main program was tested using each of the provided maps, as well as invalid inputs. The three automated test programs were also compiled and executed.
+
+### Pathfinding Test Results
+
+The following table compares the expected and actual results for each map. All numerical results are listed in BFS/DFS order.
+
+| Test Map | Expected Moves | Actual Moves | Expected Positions Explored | Actual Positions Explored | Result |
+|---|---|---|---|---|---|---|
+| `map1.txt` | 15/21 | 15/21 | 54/22 | 54/22 | PASS |
+| `detour.txt` | 2/8 | 2/8 | 5/9 | 5/9 | PASS |
+| `dead_end.txt` | 4/4 | 4/4 | 7/7 | 7/7 | PASS |
+| `minimum.txt` | 1/1 | 1/1 | 2/2 | 2/2 | PASS |
+| `unreachable.txt` | N/A | N/A | 2/2 | 2/2 | PASS |
+| `changed.txt` | 3/3 | 3/3 | 5/4 | 5/4 | PASS |
+
+### Additional Test Results
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Invalid map | Reject invalid characters | Invalid character error displayed | PASS |
+| Nonexistent map | Reject missing file | Could not open map file error displayed | PASS |
+| Too many arguments | Display usage instructions | Usage instructions displayed | PASS |
+| Repeated searches | Identical search results | Results remained unchanged | PASS |
+| Invalid map loaded after valid map | Preserve previous map | Previous map remained unchanged | PASS |
+| Path visualization | Preserve original map, walls, and endpoints | All preserved | PASS |
+| DFS backtracking | Exclude dead-end positions from final path | Dead-end positions excluded | PASS |
+
+### Memory and Undefined Behavior Testing
+
+All four programs were compiled using Clang with AddressSanitizer and UndefinedBehaviorSanitizer enabled in MSYS2 CLANG64. All three automated test programs passed again, and the main program produced the expected results using the sample map. No sanitizer errors were reported.
+
+### Final Testing Summary
+
+| Test Program | Results |
+|---|---|
+| Map Loading Tests | 14/14 passed |
+| Pathfinding Tests | 9/9 passed |
+| Display Tests | 9/9 passed |
+| Full Program Tests | 9/9 passed |
+| AddressSanitizer | No errors reported |
+| UndefinedBehaviorSanitizer | No errors reported |
+
+All 41 regular test scenarios passed, and all seven success criteria established in my initial plan were satisfied in testing.
 
 ## Demonstration
 
 ## Complexity, Tradeoffs, and Limitations
+
+### Time and Space Complexity 
+
+BFS has a time complexity of O(n) because each position is added to the queue and processed at most once, with a maximum of 4 neighboring positions checked. Initializing the visited and parent vectors and reconstructing the path also take O(n) time in the worst case. BFS has a space complexity of O(n) because of the visited vector, parent vector, FIFO queue, and resulting path vector.
+DFS also has a time complexity of O(n) as each position is visited at most once, even when backtracking occurs. DFS has a space complexity of O(n) because of the visited vector, recursive call stack, and path vector. In the worst case, the depth of recursion could be equal to the number of positions on the map.
+Loading and displaying the map also takes O(n) time. Creating a temporary copy of the map for the path visualization requires O(n) additional space.
+
+### Tradeoffs
+
+BFS guarantees the shortest path when all movements have the same cost, while DFS only guarantees finding a valid path when one exists. Depending on the layout of the map and the order in which positions are searched, either algorithm may explore more positions than the other. 
+For example, when searching the default map, BFS found a path of 15 moves and explored 54 positions, while DFS found a path of 21 moves and explored 22 positions. This shows that exploring fewer positions does not necessarily result in a shorter path.
+An alternative design would be to implement DFS iteratively using a stack instead of recursive function calls. This would maintain the same worst-case time and space complexity, while avoiding the risk of overflowing the recursive call stack. I chose to implement recursion because it provides a straightforward way to implement DFS and backtracking, while applying concepts learned in CIS 277.
+
+### Limitations
+
+1. Movement is limited to 4 directions, so no diagonal movement.
+2. All movements have the same cost, so weighted terrain cannot be implemented.
+3. DFS does not guarantee the shortest path.
+4. Recursive DFS may cause stack overflow when searching extremely large maps.
+5. Maps are static and cannot be modified during a search.
+6. Visualization is limited to characters in the terminal instead of using a GUI.
 
 ## AI Use and Reflection
 
