@@ -1,0 +1,39 @@
+g++ -std=c++23 -Wall -Wextra -pedantic main.cpp GameMap.cpp -o pathfinder.exe
+./pathfinder.exe 
+
+===== Video Game Pathfinder =====
+
+Map: maps/map1.txt
+Dimensions: 8 rows x 13 columns
+
+#############
+#S..#.......#
+#...#..###..#
+#...#.......#
+#...........#
+#..#####....#
+#..........E#
+#############
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination
+Start (row, col): (1, 1)
+End (row, col): (6, 11)
+
+g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/map_tests.cpp GameMap.cpp -o map_tests.exe
+./map_tests.exe
+
+PASS: Normal map, positions, dimensions, walkability, and boundaries.
+PASS: Minimum map without a final newline.
+PASS: empty.txt rejected: Map file is empty.
+PASS: blank_row.txt rejected: Map contains an empty row.
+PASS: uneven.txt rejected: All map rows must have the same length.
+PASS: invalid_tile.txt rejected: Map contains an invalid character.
+PASS: missing_start.txt rejected: Map must contain one starting position (S) and one destination (E).
+PASS: missing_end.txt rejected: Map must contain one starting position (S) and one destination (E).
+PASS: duplicate_start.txt rejected: Map contains more than one starting position.
+PASS: duplicate_end.txt rejected: Map contains more than one destination.
+PASS: Missing file rejected.
+PASS: Invalid loads preserve the previous valid map.
+PASS: Windows line endings and changed input.
+PASS: Valid map with an unreachable destination loads.
+All map-loading tests passed.
