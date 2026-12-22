@@ -1,0 +1,209 @@
+Xande@XanderDesktop UCRT64 ~
+$ cd "/c/Users/Xande/source/repos/CIS277-MajorAppliedProject-Reynolds"
+
+Xande@XanderDesktop UCRT64 /c/Users/Xande/source/repos/CIS277-MajorAppliedProject-Reynolds
+$ g++ -std=c++23 -Wall -Wextra -pedantic main.cpp GameMap.cpp Pathfinding.cpp -o pathfinder.exe
+
+Xande@XanderDesktop UCRT64 /c/Users/Xande/source/repos/CIS277-MajorAppliedProject-Reynolds
+$ ./pathfinder.exxe maps/map1.txt
+-bash: ./pathfinder.exxe: No such file or directory
+
+Xande@XanderDesktop UCRT64 /c/Users/Xande/source/repos/CIS277-MajorAppliedProject-Reynolds
+$ ./pathfinder.exe maps/map1.txt
+===== Video Game Pathfinder =====
+
+Map: maps/map1.txt
+Dimensions: 8 rows x 13 columns
+
+Original Map
+#############
+#S..#.......#
+#...#..###..#
+#...#.......#
+#...........#
+#..#####....#
+#..........E#
+#############
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (1, 1)
+End (row, col): (6, 11)
+
+Breadth-First Search (BFS)
+#############
+#S**#.......#
+#..*#..###..#
+#..*#.......#
+#..*********#
+#..#####...*#
+#..........E#
+#############
+Path found.
+
+Depth-First Search (DFS)
+#############
+#S**#*******#
+#..*#*.###.*#
+#..*#*.....*#
+#..***.....*#
+#..#####...*#
+#..........E#
+#############
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   15          21
+Positions explored      54          22
+
+Xande@XanderDesktop UCRT64 /c/Users/Xande/source/repos/CIS277-MajorAppliedProject-Reynolds
+$ ./pathfinder.exe maps/map2.txt
+===== Video Game Pathfinder =====
+
+Map: maps/map2.txt
+Dimensions: 8 rows x 13 columns
+
+Original Map
+#############
+#S..........#
+#...........#
+#E..........#
+#...........#
+#...........#
+#...........#
+#############
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (1, 1)
+End (row, col): (3, 1)
+
+Breadth-First Search (BFS)
+#############
+#S..........#
+#*..........#
+#E..........#
+#...........#
+#...........#
+#...........#
+#############
+Path found.
+
+Depth-First Search (DFS)
+#############
+#S**********#
+#***********#
+#E**********#
+#.**********#
+#.**********#
+#.**********#
+#############
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   2           62
+Positions explored      6           63
+
+Xande@XanderDesktop UCRT64 /c/Users/Xande/source/repos/CIS277-MajorAppliedProject-Reynolds
+$ ./pathfinder.exe maps/map3.txt
+===== Video Game Pathfinder =====
+
+Map: maps/map3.txt
+Dimensions: 8 rows x 13 columns
+
+Original Map
+#############
+#S.........##
+#.########.##
+#.########.##
+#.#########E#
+#.#########.#
+#...........#
+#############
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (1, 1)
+End (row, col): (4, 11)
+
+Breadth-First Search (BFS)
+#############
+#S.........##
+#*########.##
+#*########.##
+#*#########E#
+#*#########*#
+#***********#
+#############
+Path found.
+
+Depth-First Search (DFS)
+#############
+#S.........##
+#*########.##
+#*########.##
+#*#########E#
+#*#########*#
+#***********#
+#############
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   17          17
+Positions explored      29          29
+
+Xande@XanderDesktop UCRT64 /c/Users/Xande/source/repos/CIS277-MajorAppliedProject-Reynolds
+$ ./pathfinder.exe maps/map4.txt
+===== Video Game Pathfinder =====
+
+Map: maps/map4.txt
+Dimensions: 8 rows x 13 columns
+
+Original Map
+#############
+#S....#.....#
+#..#..#..#..#
+#..#..#..#..#
+#.....#.....#
+#.#...#...#.#
+#.....#....E#
+#############
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (1, 1)
+End (row, col): (6, 11)
+
+Breadth-First Search (BFS)
+#############
+#S....#.....#
+#..#..#..#..#
+#..#..#..#..#
+#.....#.....#
+#.#...#...#.#
+#.....#....E#
+#############
+Destination is unreachable.
+
+Depth-First Search (DFS)
+#############
+#S....#.....#
+#..#..#..#..#
+#..#..#..#..#
+#.....#.....#
+#.#...#...#.#
+#.....#....E#
+#############
+Destination is unreachable.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              No          No
+Moves                   N/A         N/A
+Positions explored      27          27
