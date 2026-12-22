@@ -7,6 +7,10 @@
 
 ## Project Overview and Chosen Pathway
 
+For my Major Applied Project I chose Pathway B, to create an original program. I created a video game path finding program using C++23, with the intent of showing how different search algorithms can be used to navigate a virtual map. This program is made for game developers who want to test and compare different path finding methods on varied maps.
+The program loads a 2D map from a text file, and uses Breadth-First Search (BFS) and Depth-First Search (DFS) to find a path between a starting position and a destination while avoiding obstacles. The original map and the paths found by both algorithms are displayed in the terminal. The program also compares whether a path was found, the number of moves required, and the number of positions explored by each algorithm.
+This project applies several concepts learned in CIS 277, including graphs, queues, recursion, and search algorithms. All seven success criteria in my initial plan were satisfied, and the program was locally tested for accuracy, as well as memory and undefined behavior testing.
+
 ## Initial Plan and Success Criteria
 
 ### Initial Plan
@@ -38,7 +42,34 @@ This project will use many concepts from CIS 277. Graphs will be used to represe
 
 ## Data Structures, Algorithms, and Design Decisions
 
-## My Contribution / Team Contributions
+### Map Representation and Graphs
+
+The map is represented by using a vector of strings in GameMap.h and GameMap.cpp, with each string representing a row, and each character representing a tile. A Position structure is used to store the row and column of individual positions on the map.
+The map is treated as a graph, with each walkable position representing a vertex, and edges connecting adjacent walkable positions. Instead of creating an adjacency list like in Assignment 5, the neighboring vertices are determined during the search by checking the 4 positions surrounding the current position. This allows the program to represent the graph without needing to separately store its edges. Both algorithms search neighboring positions in the same order: up, right, down, and left. This allows the results to be consistent and reproducible.
+The isInBounds() and isWalkable() functions are used to prevent the algorithms from searching positions outside the map, or moving through obstacles.
+A map is fully validated before replacing the previously loaded map. This prevents invalid inputs from modifying an existing valid map.
+
+### Breadth-First Search
+
+BFS is implemented in the breadthFirstSearch() function in Pathfinding.cpp. A FIFO queue is used to store positions that have been discovered but have not yet been processed. A 2D vector of booleans keeps track of visited positions, and a 2D vector of Position structures stores the parent of each discovered position. The program uses the C++ standard library for its vectors and FIFO queue, while the search algorithms and path reconstruction are implemented within the project.
+When an unvisited, walkable position is discovered it is marked as visited, its parent is recorded, and it is added to the queue. Marking positions when they are added to the queue prevents the same position from being added multiple times.\
+Once the destination is reached, the recorded parents are followed backwards until the starting position. The resulting vector is then reversed to put the path in the correct order. Because BFS processes positions in order of their distance from the starting position, it guarantees the shortest path when all movements have the same cost.
+
+### Depth-First Search
+
+DFS is implemented in the depthFirstSearch() and dfsVisit() functions in Pathfinding.cpp. Instead of using a queue, DFS uses recursive function calls to explore one route before searching another. Like BFS, it uses a 2D vector of booleans to keep track of visited positions. Each algorithm maintains its own vector of visited positions, preventing one search from interfering with another.
+Each position is added to the path vector when it is visited. If none of its unvisited neighbors lead to the destination, the position is removed from the path, and the function returns to the previous recursive call. Positions remain marked as visited after backtracking to prevent them from being searched multiple times.
+Unlike BFS, DFS does not guarantee the shortest path, as it follows one route at a time instead of processing positions in order of their distance from the starting position.
+
+### Path Visualization and Algorithm Comparison
+
+Both algorithms return a SearchResult structure, defined in Pathfinding.h. It contains a vector of positions representing the resulting path and a count of the number of positions explored.
+The displayPath() function in GameMap.cpp creates a temporary copy of the original map and replaces the open spaces along the path with * characters. Creating the copy prevents the original map from being modified, allowing BFS and DFS to be displayed independently.
+The displayComparison() function in main.cpp compares whether each algorithm found a path, the number of moves required to reach the destination, and the number of positions explored. The number of moves is calculated by subtracting 1 from the number of positions in the path, because the starting position does not count as a move.
+
+## My Contribution
+
+I completed this project individually. I came up with the idea for the program, determined the scope and wrote my initial plan for implementation. I created each of the source files in this project with the assistance of ChatGPT, analyzing all of the code generated to verify it worked as intended. I then compiled and ran each of the programs locally, confirming that they worked as expected, including memory and undefined behavior testing. The results of my tests during the first 4 development milestones are recorded under tests/results.
 
 ## Setup and Run Instructions
 
