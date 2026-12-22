@@ -148,6 +148,7 @@ The program will display the original map, the paths found by BFS and DFS, and a
 ## Tests and Results
 
 All programs were compiled and tested locally using GCC with C++23 in MSYS2 UCRT64. The main program was tested using each of the provided maps, as well as invalid inputs. The three automated test programs were also compiled and executed.
+Tests were done during each of the first 4 milestone stages of the project. The results of these tests are documented under /tests/results.
 
 ### Pathfinding Test Results
 
@@ -192,6 +193,11 @@ All four programs were compiled using Clang with AddressSanitizer and UndefinedB
 All 41 regular test scenarios passed, and all seven success criteria established in my initial plan were satisfied in testing.
 
 ## Demonstration
+
+I created a PowerPoint presentation demonstrating the core functionality of the program using 4 different maps. The presentation includes screenshots of actual program execution, comparisons between BFS and DFS, explanations of the results, and a summary of my contributions and verification of functionality.
+The reproducible run transcript includes the compilation command, execution commands, and complete terminal outputs for all 4 example maps. 
+The PowerPoint presentation can be found at /demonstration/demonstration.pptx
+The reproducible run transcript can be found at /demonstration/demonstration_transcript.txt
 
 ## Complexity, Tradeoffs, and Limitations
 
