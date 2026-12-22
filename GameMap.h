@@ -1,5 +1,6 @@
 #pragma once
 
+#include <iosfwd>
 #include <string>
 #include <vector>
 
@@ -14,6 +15,7 @@ class GameMap
 public:
     bool loadFromFile(const std::string& filename, std::string& error);
     void display() const;
+    void displayPath(const std::vector<Position>& path, std::ostream& output) const;
 
     int getRows() const;
     int getCols() const;

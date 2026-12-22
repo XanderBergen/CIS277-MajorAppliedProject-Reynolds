@@ -1,0 +1,146 @@
+g++ -std=c++23 -Wall -Wextra -pedantic main.cpp GameMap.cpp Pathfinding.cpp -o pathfinder.exe
+./pathfinder.exe
+
+===== Video Game Pathfinder =====
+
+Map: maps/map1.txt
+Dimensions: 8 rows x 13 columns
+
+Original Map
+#############
+#S..#.......#
+#...#..###..#
+#...#.......#
+#...........#
+#..#####....#
+#..........E#
+#############
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination, * = Path
+Start (row, col): (1, 1)
+End (row, col): (6, 11)
+
+Breadth-First Search (BFS)
+#############
+#S**#.......#
+#..*#..###..#
+#..*#.......#
+#..*********#
+#..#####...*#
+#..........E#
+#############
+Path found.
+
+Depth-First Search (DFS)
+#############
+#S**#*******#
+#..*#*.###.*#
+#..*#*.....*#
+#..***.....*#
+#..#####...*#
+#..........E#
+#############
+Path found.
+
+===== Algorithm Comparison =====
+
+Measurement             BFS         DFS
+Path found              Yes         Yes
+Moves                   15          21
+Positions explored      54          22
+
+g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/display_tests.cpp GameMap.cpp Pathfinding.cpp -o display_tests.exe
+./display_tests.exe
+
+Case: BFS shortest path
+Expected:
+S...
+*##.
+E...
+Actual:
+S...
+*##.
+E...
+PASS: BFS shortest path
+
+Case: DFS longer path
+Expected:
+S***
+.##*
+E***
+Actual:
+S***
+.##*
+E***
+PASS: DFS longer path
+
+Case: Original preserved after both overlays
+Expected:
+S...
+.##.
+E...
+Actual:
+S...
+.##.
+E...
+PASS: Original preserved after both overlays
+
+Case: Repeated BFS overlay
+Expected:
+S...
+*##.
+E...
+Actual:
+S...
+*##.
+E...
+PASS: Repeated BFS overlay
+
+Case: Ignore walls and out-of-bounds positions; preserve endpoints
+Expected:
+S...
+.##.
+E...
+Actual:
+S...
+.##.
+E...
+PASS: Ignore walls and out-of-bounds positions; preserve endpoints
+
+Case: DFS excludes backtracked positions
+Expected:
+S..#
+*###
+**E#
+Actual:
+S..#
+*###
+**E#
+PASS: DFS excludes backtracked positions
+
+Case: Adjacent endpoints
+Expected:
+SE
+Actual:
+SE
+PASS: Adjacent endpoints
+
+Case: Unreachable BFS
+Expected:
+S#E
+.#.
+Actual:
+S#E
+.#.
+PASS: Unreachable BFS
+
+Case: Unreachable DFS
+Expected:
+S#E
+.#.
+Actual:
+S#E
+.#.
+PASS: Unreachable DFS
+
+All 9 display test scenarios passed.

@@ -103,6 +103,20 @@ void GameMap::display() const
         std::cout << row << '\n';
 }
 
+// Mark the path on a copy so the original map stays unchanged.
+void GameMap::displayPath(const std::vector<Position>& path, std::ostream& output) const
+{
+    std::vector<std::string> displayGrid = grid;
+    for (Position position : path)
+    {
+        if (isInBounds(position) && displayGrid[position.row][position.col] == '.')
+            displayGrid[position.row][position.col] = '*';
+    }
+
+    for (const std::string& row : displayGrid)
+        output << row << '\n';
+}
+
 int GameMap::getRows() const
 {
     return static_cast<int>(grid.size());
