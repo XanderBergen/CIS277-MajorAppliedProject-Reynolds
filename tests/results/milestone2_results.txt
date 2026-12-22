@@ -1,0 +1,47 @@
+g++ -std=c++23 -Wall -Wextra -pedantic main.cpp GameMap.cpp Pathfinding.cpp -o pathfinder.exe
+./pathfinder.exe
+
+===== Video Game Pathfinder =====
+
+Map: maps/map1.txt
+Dimensions: 8 rows x 13 columns
+
+#############
+#S..#.......#
+#...#..###..#
+#...#.......#
+#...........#
+#..#####....#
+#..........E#
+#############
+
+Legend: # = Wall, . = Open space, S = Start, E = Destination
+Start (row, col): (1, 1)
+End (row, col): (6, 11)
+
+Breadth-First Search (BFS)
+Path found.
+Moves: 15
+Path: (1, 1) -> (1, 2) -> (1, 3) -> (2, 3) -> (3, 3) -> (4, 3) -> (4, 4) -> (4, 5) -> (4, 6) -> (4, 7) -> (4, 8) -> (4, 9) -> (4, 10) -> (4, 11) -> (5, 11) -> (6, 11)
+Positions explored: 54
+
+Depth-First Search (DFS)
+Path found.
+Moves: 21
+Path: (1, 1) -> (1, 2) -> (1, 3) -> (2, 3) -> (3, 3) -> (4, 3) -> (4, 4) -> (4, 5) -> (3, 5) -> (2, 5) -> (1, 5) -> (1, 6) -> (1, 7) -> (1, 8) -> (1, 9) -> (1, 10) -> (1, 11) -> (2, 11) -> (3, 11) -> (4, 11) -> (5, 11) -> (6, 11)
+Positions explored: 22
+
+g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/pathfinding_tests.cpp GameMap.cpp Pathfinding.cpp -o pathfinding_tests.exe
+./pathfinding_tests.exe
+
+PASS: Sample map | BFS moves=15, explored=54 | DFS moves=21, explored=22
+PASS: Multiple routes | BFS moves=2, explored=5 | DFS moves=8, explored=9
+PASS: DFS backtracking | BFS moves=4, explored=7 | DFS moves=4, explored=7
+PASS: Minimum map | BFS moves=1, explored=2 | DFS moves=1, explored=2
+PASS: Unreachable destination | BFS moves=none, explored=2 | DFS moves=none, explored=2
+PASS: Changed map | BFS moves=3, explored=5 | DFS moves=3, explored=4
+PASS: Repeated search | BFS moves=3, explored=5 | DFS moves=3, explored=4
+PASS: Invalid input preserves previous map | BFS moves=3, explored=5 | DFS moves=3, explored=4
+PASS: Unloaded map | BFS moves=none, explored=0 | DFS moves=none, explored=0
+All 9 pathfinding test scenarios passed.
+
