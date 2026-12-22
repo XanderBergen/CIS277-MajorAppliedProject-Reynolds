@@ -1,4 +1,4 @@
-# Major Applied Project: Github Showcase
+# Major Applied Project: Github Showcase - Video Game Pathfinding
 
 ## Student
 
